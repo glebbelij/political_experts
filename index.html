@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта политической экспертизы</title>
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Карта политической экспертизы</h1>
+      <div id="summary" class="muted">Загрузка данных…</div>
+    </div>
+    <div class="top-controls">
+      <label>Эксперт
+        <select id="expert-select"></select>
+      </label>
+      <fieldset>
+        <legend>Размер точки</legend>
+        <label><input type="radio" name="size-mode" value="views" checked> log просмотров</label>
+        <label><input type="radio" name="size-mode" value="forwards"> log репостов / цитирования</label>
+      </fieldset>
+      <button id="reset-view" type="button">Показать всю карту</button>
+    </div>
+    <div class="timeline">
+      <label for="date-slider">Публикации по</label>
+      <input id="date-slider" type="range">
+      <output id="date-output" for="date-slider"></output>
+      <button id="play-timeline" type="button" aria-pressed="false">▶ 30 секунд</button>
+      <span id="visible-count" class="muted"></span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="left-panel">
+      <h2>Унифицированные рубрики</h2>
+      <div class="muted">Цвет одинаков во всех режимах. Число — публикации в текущем срезе.</div>
+      <div id="legend" class="legend"></div>
+    </aside>
+
+    <section id="map-wrap" class="map-wrap" aria-label="Интерактивная семантическая карта публикаций">
+      <canvas id="map-canvas"></canvas>
+      <div class="map-hint">Колесо — масштаб · перетаскивание — перемещение · точка — публикация</div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </section>
+
+    <aside class="right-panel">
+      <section class="detail">
+        <h2>Публикация</h2>
+        <div id="detail-empty" class="muted">Нажмите на точку или запись рейтинга.</div>
+        <div id="detail-content" hidden>
+          <div id="detail-text" class="detail-text"></div>
+          <dl>
+            <dt>Автор и дата</dt><dd id="detail-author"></dd>
+            <dt>Рубрика</dt><dd id="detail-rubric"></dd>
+            <dt>Локальная тема</dt><dd id="detail-topic"></dd>
+            <dt>Охват</dt><dd id="detail-metrics"></dd>
+          </dl>
+          <a id="detail-link" target="_blank" rel="noopener">Открыть пост в Telegram ↗</a>
+          <div class="copy-link">
+            <label for="detail-url">Ссылка для копирования</label>
+            <div class="copy-row">
+              <input id="detail-url" type="text" readonly aria-label="Ссылка на публикацию в Telegram">
+              <button id="copy-link" type="button">Копировать</button>
+            </div>
+            <div id="copy-status" class="copy-status muted" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ranking">
+        <div class="ranking-head">
+          <h2>Топ-15 публикаций</h2>
+          <div class="tabs">
+            <button type="button" data-ranking="views" aria-pressed="true">Просмотры</button>
+            <button type="button" data-ranking="forwards" aria-pressed="false">Репосты</button>
+          </div>
+        </div>
+        <ol id="ranking-list"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script src="map-data.js"></script>
+  <script src="map-app.js"></script>
+</body>
+</html>
